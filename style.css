@@ -25,3 +25,33 @@ footer{margin:0 auto 1.5vh;padding:0 7%}.meter{border-radius:18px;gap:14px;text-
 @keyframes tempt{50%{transform:scale(1.06);box-shadow:0 3px #a66427,0 0 28px #ffd57f70}}
 @keyframes shuffle{from{transform:scale(.8) rotate(7deg)}}
 @media(max-width:720px){.move4{transform:translate(18%,-130%) scale(.8)}.move5{transform:translate(-10%,0)}.combo{bottom:auto;top:11vh;font-size:12px}.patience .panel{padding:17px}.trap strong{font-size:48px}}
+footer .mode[aria-pressed=true] i{background:#c98b1e}
+.tools+.mode{font-size:16px;color:#39210b;background:linear-gradient(#ffe6a6,#f7c663)}
+.path input{margin:0;display:block}
+.path span{position:absolute;top:50%;transform:translate(-50%,-57%);filter:drop-shadow(0 3px 2px #0017)}
+.parade,.echo{position:fixed;z-index:4;pointer-events:none}
+.parade{display:flex;align-items:center;top:45%;left:0;white-space:nowrap;gap:12px;animation:crossing 3.1s linear forwards;filter:drop-shadow(0 8px 6px #00291a77);font-size:clamp(40px,6vw,80px)}
+.parade span{animation:trot .32s ease-in-out 10 alternate}
+.parade strong{font:bold italic clamp(16px,2vw,28px) Georgia;letter-spacing:.03em;background:#ae1726;color:#fff2cf;border:3px dashed #ffcf74;border-radius:9px;padding:14px 24px;transform:rotate(4deg)}
+@keyframes crossing{0%{transform:translateX(102vw)}42%{transform:translateX(calc(50vw - 47%))}55%{transform:translateX(calc(50vw - 53%))}65%{transform:translateX(calc(50vw - 45%))}100%{transform:translateX(-110%);visibility:hidden}}
+@keyframes trot{to{transform:translateY(-15px) rotate(-6deg)}}
+.echo{animation:fadeEcho .98s both}
+.echo div{position:absolute;animation:scatter .85s ease-out forwards}
+.echo svg{width:30px;height:30px;filter:drop-shadow(1px 4px 2px #0005)}
+.echo b{position:absolute;white-space:nowrap;translate:-50% -130%;rotate:-14deg;color:#ffe7aa;border:3px solid #ffe7aa;padding:6px 10px;border-radius:6px;background:#9f1326;font:bold 18px Arial}
+@keyframes scatter{to{transform:translateY(-125px) rotate(300deg);opacity:0}}
+@keyframes fadeEcho{65%{opacity:1}to{opacity:0;visibility:hidden}}
+.audit h2{margin-top:20px;min-height:2.3em}
+.carousel{height:164px;width:164px;margin:22px auto;position:relative;display:grid;place-items:center;animation:orbit 2s linear infinite}
+.carousel span{font-size:76px;animation:orbit 1.2s linear infinite reverse}
+.carousel i{position:absolute;font:34px Arial;transform:translateY(-75px)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.audit h3{margin-top:15px}
+.wrap .box i{animation:lid .55s ease-out}
+@keyframes lid{45%{transform:translateY(-34px) rotate(13deg)}}
+button.bell span{display:block;transform-origin:50% 10%;animation:clank .65s ease-out;pointer-events:none}
+@keyframes clank{25%{transform:rotate(-45deg)}55%{transform:rotate(32deg)}80%{transform:rotate(-18deg)}}
+.level2 .bauble,.level3 .bauble{animation:trot 1s ease-in-out infinite alternate}
+@media(max-width:720px){.parade{gap:4px;font-size:32px}.parade strong{font-size:14px;padding:10px}.path span{font-size:32px}.carousel{margin:14px auto}}
+@media(min-width:721px){.scene:not(.home) .art aside{right:46%;width:52%;top:0}.scene:not(.home) .art{z-index:2;pointer-events:none}}
+@media(min-width:721px) and (max-width:1050px){.scene:not(.home) .art aside{right:31%;width:68%;font-size:14px}}

@@ -8,9 +8,9 @@ An interactive greeting for Hack Club VIT Chennai’s Festive Frustration — Th
 
 Catch the gold button, negotiate cookie consent and survive a fictional CAPTCHA. Tear through six layers of wrapping, dismiss multiplying confirmations, ring a bell and shovel snow off a suspicious greeting. The final scene includes a downloadable PNG survival certificate.
 
-Open the frustration meter for live statistics. Try each navigation item, including Settings for a stubborn reindeer volume slider. Audio starts muted. Choose a local sound effect in Settings and unmute to play it on clicks. The file stays on your device.
+Open the frustration meter for live statistics. Try each navigation item, including Settings for a stubborn reindeer volume slider. Audio starts muted. Use Sound off to enable built-in effects or select Test the bell in Settings. Muting stops active clips immediately.
 
-Append `?demo=1` to the URL for the shorter recording path. The demo reduces the dodge limit and verification rounds, lowers the bell quota, speeds up loading and increases shovel size. Toggling modes starts over.
+Append `?demo=1` to the URL for the shorter recording path. The demo reduces the dodge limit and verification rounds, lowers the bell quota, speeds up loading and increases shovel size. The recording shortcut is hidden from the main interface.
 
 ## Controls and accessibility
 
@@ -45,3 +45,19 @@ Import this repository into Vercel with the Vite preset. Keep the root directory
 ## Santa fights back
 
 In normal mode the button dodges five times. Rapid tearing can restore two layers twice, and a fast final bell strike adds three penalty rings once. Rapid clicks also trigger a live combo badge. The last claim button turns into a fake skip button. Wait out the timer or keep clicking until Santa surrenders. Demo mode retains the timer prank and changing quota but removes the extra wrapping and bell penalties.
+
+
+## Audio and deliberate delays
+
+The sign carried by the reindeer, fake mouse pointers, backwards progress meter and wrapping inspection are intentional. Reduced motion disables the parade, cursor effects and inspection. Audio stays muted until enabled. All effects are local CC0 recordings from Kenney’s Interface Sounds, Impact Sounds and Voiceover Pack, via https://github.com/Mcamento8/open-game-sfx-index . No third-party audio requests or user uploads are required.
+
+- tape.ogg — audio/interface-sounds/scratch_001.ogg
+- tick.ogg — audio/interface-sounds/tick_001.ogg
+- wrong.ogg — audio/voiceover-pack/Male/wrong.ogg
+- spring.ogg — audio/interface-sounds/pluck_001.ogg
+- no.ogg — audio/interface-sounds/error_004.ogg
+- hurry.ogg — audio/voiceover-pack/Male/hurry_up.ogg
+- glitch.ogg — audio/interface-sounds/glitch_001.ogg
+- bell.ogg — audio/impact-sounds/impactBell_heavy_000.ogg
+- bonk.ogg — audio/interface-sounds/bong_001.ogg
+- win.ogg — audio/voiceover-pack/Male/congratulations.ogg
