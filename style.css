@@ -11,3 +11,17 @@ footer{margin:0 auto 1.5vh;padding:0 7%}.meter{border-radius:18px;gap:14px;text-
 @media(max-width:365px){.brand{font-size:18px}.tools button{width:31px;height:31px}.mode i{display:none}.launch .gold{font-size:14px}.meter{font-size:10px}}
 
 
+.move4{transform:translate(-10%,20%) rotate(-8deg) scale(.79)}
+.move5{transform:translate(64%,-10%) rotate(5deg)}
+.grid{animation:shuffle .36s ease-out}
+.penalty,.combo{font:700 14px 'Segoe UI',sans-serif;background:#a31b2e;color:#fff3d1;border:1px solid #ffb583;border-radius:50px;display:inline-block;padding:9px 16px;animation:arrive .26s ease-out}
+.combo{position:fixed;z-index:5;bottom:6vh;left:50%;translate:-50% 0;rotate:-5deg;pointer-events:none;white-space:nowrap;box-shadow:0 5px 22px #26030077}
+.trap strong{font:bold 64px Georgia;color:#fff4cc}
+.trap progress{height:13px}
+.trap progress::-webkit-progress-value{transition:none}
+.bait{min-width:210px}
+.tempt{animation:tempt 1.25s ease-in-out infinite}
+.patience p{font-size:16px}
+@keyframes tempt{50%{transform:scale(1.06);box-shadow:0 3px #a66427,0 0 28px #ffd57f70}}
+@keyframes shuffle{from{transform:scale(.8) rotate(7deg)}}
+@media(max-width:720px){.move4{transform:translate(18%,-130%) scale(.8)}.move5{transform:translate(-10%,0)}.combo{bottom:auto;top:11vh;font-size:12px}.patience .panel{padding:17px}.trap strong{font-size:48px}}

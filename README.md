@@ -41,3 +41,7 @@ The build runs TypeScript checking before bundling. No API keys, server or datab
 
 Import this repository into Vercel with the Vite preset. Keep the root directory at the repository root, build with `npm run build` and serve `dist`. Push to the connected production branch to publish updates. For another static host, upload the contents of `dist` and preserve its subdirectories.
 
+
+## Santa fights back
+
+In normal mode the button dodges five times. Rapid tearing can restore two layers twice, and a fast final bell strike adds three penalty rings once. Rapid clicks also trigger a live combo badge. The last claim button turns into a fake skip button. Wait out the timer or keep clicking until Santa surrenders. Demo mode retains the timer prank and changing quota but removes the extra wrapping and bell penalties.
