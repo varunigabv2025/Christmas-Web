@@ -61,3 +61,7 @@ The sign carried by the reindeer, fake mouse pointers, backwards progress meter 
 - bell.ogg — audio/impact-sounds/impactBell_heavy_000.ogg
 - bonk.ogg — audio/interface-sounds/bong_001.ogg
 - win.ogg — audio/voiceover-pack/Male/congratulations.ogg
+
+## Halloween is a false finish
+
+The Halloween greeting opens a three-part recovery sequence. Catch the moving ghost five times, correct a flipping calendar that skips December 25, then keep the lights powered through Santa’s one-time toaster interruption. The ghost stops moving after three misses or twelve turns. Keyboard users can press Space or Enter on the power button or switch on continuous charging. The survival certificate now counts eight challenges. Recording mode shortens the ghost hunt and calendar, then skips the power setback.

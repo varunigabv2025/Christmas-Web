@@ -1,0 +1,35 @@
+.haunted{background:radial-gradient(ellipse at 70% 48%,#76416b,#2f193f 56%,#140e26)}
+.haunted .winter{opacity:.38}
+.haunted .panel{background:linear-gradient(145deg,#442052f5,#190e2bf5);border-color:#ffc47799}
+.haunted .panel h2,.haunted .eyebrow{color:#ffbf70}
+.haunted .art img{filter:drop-shadow(0 0 25px #ff9d3e55)}
+.haunt{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+.haunt i{position:absolute;top:110%;font-style:normal;animation:spook 6s linear infinite}
+@keyframes spook{0%{transform:translate(0,0) rotate(-18deg)}40%{transform:translate(34px,-56vh) rotate(25deg)}100%{transform:translate(-24px,-140vh) rotate(-15deg)}}
+.boo h2{animation:booIn .85s both}
+@keyframes booIn{0%{transform:scale(.2) rotate(-35deg)}60%{transform:scale(1.22) rotate(8deg)}}
+.patch{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;max-width:330px;margin-inline:auto}
+.patch button{background:#f8bcff13;border-radius:16px;border:1px solid #ffd2ae40;font-size:clamp(32px,6vh,56px);padding:6px}
+.patch button:hover{background:#ffb34338}
+.patch button span{display:block;animation:jumpOut .28s ease-out}
+@keyframes jumpOut{from{transform:translateY(8px) scale(.63)}70%{transform:translateY(-3px) scale(1.07)}}
+.calendarWrap{position:relative;perspective:700px;display:grid;place-items:center;padding:12px 0}
+.calendarCard,.calendarWrap i{border-radius:15px;background:#fff8e6;color:#112f29;width:195px;box-shadow:0 4px #ccbda6,0 8px #fff4dc,0 14px 30px #11082680;overflow:hidden}
+.calendarCard b{display:block;background:#b71e2b;color:#fff5db;padding:9px;letter-spacing:.25em}
+.calendarCard strong{display:block;font:bold 86px/1 Georgia;padding:10px 0}
+.calendarCard small{display:flex;justify-content:center;color:inherit;font-weight:700;margin-bottom:15px;font-size:16px}
+.calendarCard.flipping{animation:flipTime .4s linear infinite}
+.calendarWrap i{position:absolute;width:58px;padding:12px;font:bold 24px Georgia;animation:paperFly .5s both}
+.calendarWrap i:nth-of-type(even){animation-name:paperLeft}
+@keyframes flipTime{to{transform:rotateX(360deg)}}
+@keyframes paperFly{from{opacity:0}30%{opacity:1}to{transform:translate(145px,-100px) rotate(138deg);opacity:0}}
+@keyframes paperLeft{from{opacity:0}30%{opacity:1}to{transform:translate(-145px,94px) rotate(-186deg);opacity:0}}
+.treePower{position:relative;height:185px;display:grid;place-items:center}
+.treePower span{font-size:110px;filter:grayscale(calc(1 - var(--charge))) brightness(calc(.6 + var(--charge)*.65)) drop-shadow(0 0 calc(var(--charge)*18px) #ffd062);animation:treeRock 1.25s ease-in-out alternate infinite}
+.treePower i{position:absolute;transform:translateY(-85px);border-radius:50%;width:13px;height:13px;background:#132b24;border:1px solid #c59049}
+.treePower .lit{background:#ffdb76;box-shadow:0 0 16px #ffc245,0 0 8px #fff}
+@keyframes treeRock{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
+.charge{touch-action:none;user-select:none;-webkit-touch-callout:none;min-width:210px}
+.lockPower{display:block;margin:8px auto 0;font-size:13px;color:#fff6de}
+@media(max-width:720px){.patch button{font-size:33px}.thief .panel p{font-size:14px}.calendarCard strong{font-size:68px}.calendarCard{width:166px}.haunt i{opacity:.7}}
+

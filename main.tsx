@@ -5,6 +5,7 @@ import {Winter,Snow,saveCard} from './Scenes'
 import './style.css'
 import {Audit,ClickEcho,Parade,useEffects} from './Mischief'
 import Patience from './Patience'
+import {Haunt,Thief,Calendar,Lights} from './Halloween'
 
 const levels=['Festive','Suspicious','Christmas Chaos','Merry Crisis']
 const nav=['Home','Gifts','Greetings','Help','Settings']
@@ -31,12 +32,14 @@ function App(){
  const [stage,go]=useState('home'),[panel,show]=useState(''),[speech,say]=useState(''),[rain,drop]=useState(''),[miss,dodge]=useState(0),[count,set]=useState(0),[dialogs,pop]=useState<number[]>([]),[refusal,refuse]=useState(false),[still,reduce]=useState(matchMedia('(prefers-reduced-motion: reduce)').matches),[seconds,tick]=useState(0)
  const [stats,track]=useState({clicks:0,rage:0,closed:0,won:0})
  const last=useRef(0),started=useRef(0),drag=useRef(0),modal=useRef<HTMLDialogElement>(null)
- const final=['open','boo','oops','merry','report'].includes(stage)
+ const final=['merry','report'].includes(stage)
+ const haunted=['boo','oops','thief','calendar'].includes(stage)
+ const recovery={short:demo,still,play,say}
  const {clicks,rage,closed,won}=stats
  const score=Math.min(100,miss*5+rage*4+closed*3+won*5+Math.floor(clicks*.9)+Math.floor(seconds/8))
  const level=Math.floor(Math.min(score,99)/25)
  const personality=['Patient Elf','Confused Snowman','North Pole Survivor',rage>9?'Santa’s Worst Nightmare':'Certified Rage Clicker'][level]
- const rows=['Total clicks · '+clicks,'Rage clicks · '+rage,'Time spent · '+seconds+'s','Challenges completed · '+won+'/5','Frustration (fictional) · '+score+'%','Patience remaining (fictional) · '+(100-score)+'%']
+ const rows=['Total clicks · '+clicks,'Rage clicks · '+rage,'Time spent · '+seconds+'s','Challenges completed · '+won+'/8','Frustration (fictional) · '+score+'%','Patience remaining (fictional) · '+(100-score)+'%']
  function start(){if(!started.current)started.current=Date.now()}
  function click(e:React.MouseEvent){
  const button=(e.target as HTMLElement).closest('button')
@@ -68,7 +71,7 @@ function App(){
  if(level===3&&!final){drop('✦');say('Emergency cocoa deployed. Remain festive!')}
  },[level])
  useEffect(()=>{
- const steps:Record<string,[number,string,string]>={open:[1300,'boo',''],boo:[1800,'oops','Oops. Wrong template.'],oops:[1500,'merry','']}
+ const steps:Record<string,[number,string,string]>={open:[demo?800:1300,'boo',''],boo:[demo?1050:1800,'oops','Oops. Wrong template.'],oops:[demo?750:1500,'thief','That ghost stole December. Get it back!']}
  if(stage==='merry'){drop('◆');play('win')}
  if(stage==='boo')play('wrong')
  if(stage==='open')play('bell')
@@ -119,7 +122,8 @@ function App(){
  }
  const controls=<><button title={muted?'Unmute':'Mute'} aria-label={muted?'Unmute':'Mute'} onClick={toggle}>{muted?<VolumeX/>:<Volume2/>}</button><button aria-label={still?'Resume motion':'Reduce motion'} title={still?'Resume motion':'Reduce motion'} onClick={()=>reduce(!still)}>{still?<Play/>:<Pause/>}</button><button title="Restart" aria-label="Restart" onClick={()=>location.reload()}><RotateCcw/></button></>
  const links=nav.map(n=><button key={n} onClick={()=>show(n)}>{n}</button>)
- return <main onClickCapture={click} className={'level'+level+(still?' still':'')+(stage==='home'?' landing':'')}>
+ return <main onClickCapture={click} className={'level'+level+(still?' still':'')+(stage==='home'?' landing':'')+(haunted?' haunted':'')}>
+ {haunted&&<Haunt/>}
  
  <Winter level={level} rain={rain}/>
  <header><div className="brand"><Gift/> Merry Crisis</div><nav>{links}</nav><div className="tools">{controls}<button className="menu" aria-label="Menu" onClick={()=>show('Menu')}><Menu/></button></div></header>
@@ -141,6 +145,9 @@ function App(){
  {stage==='patience'&&<Patience short={demo} say={say} done={()=>next('open')}/>}
  {stage==='open'&&<div className="box"><i/><b/></div>}
  {['boo','oops'].includes(stage)&&<h2>🎃<br/>HAPPY HALLOWEEN!</h2>}
+ {stage==='thief'&&<Thief {...recovery} done={()=>next('calendar','Great. It returned the wrong month.')}/>}
+ {stage==='calendar'&&<Calendar {...recovery} done={()=>next('lights','The tree runs on your patience.')}/>}
+ {stage==='lights'&&<Lights {...recovery} done={()=>next('merry')}/>}
  {stage==='merry'&&<><div className="eyebrow">✦ Finally delivered ✦</div><h2>MERRY CHRISTMAS!</h2><p>May your holidays be filled with joy, laughter and significantly better websites.</p><button className="gold" onClick={()=>go('report')}>View survival certificate <ArrowRight/></button></>}
  {stage==='report'&&<><h2>Your Official Christmas Survival Certificate</h2><h3>✦ {personality} ✦</h3>{rows.map(r=><div className="row" key={r}>{r}</div>)}<button className="gold" onClick={()=>saveCard(rows,personality)}>Save certificate</button> <button onClick={()=>location.reload()}>Restart</button></>}
  </div>}
@@ -161,11 +168,12 @@ function App(){
  {panel==='Greetings'&&<Loading end={()=>show('Ready')}/>}
  {panel==='Ready'&&<h2>Greeting loaded. Permission to read it still pending.</h2>}
  {panel==='Settings'&&<><h2>Spirit calibration</h2><p>Drag the reindeer to adjust volume</p><label className="path"><input aria-label="Volume" type="range" value={volume} onChange={e=>adjust(+e.target.value)} onPointerUp={()=>play('spring')}/><span style={{left:volume+'%'}}>🦌</span></label><p>{volume}% • {refusal?'Reindeer disagrees.':volume>65?'Too festive.':'Not festive enough.'}</p><div className="tools">{controls}</div><button className="gold mode" onClick={()=>muted?toggle():play('bell')}>{muted?'Turn sound on':'Test the bell'}</button></>}
- {panel==='Dashboard'&&<><div className="eyebrow">Level {level+1} • {levels[level]}</div><h2>Christmas Frustration Meter</h2>{[...rows,'Dodges · '+miss,'Dialogs dismissed · '+closed,'Santa’s approval (fictional) · '+(100-Math.floor(score*.8))+'%','Christmas spirit (fictional) · '+won*20+'%'].map(s=><div className="row" key={s}>{s}</div>)}</>}
+ {panel==='Dashboard'&&<><div className="eyebrow">Level {level+1} • {levels[level]}</div><h2>Christmas Frustration Meter</h2>{[...rows,'Dodges · '+miss,'Dialogs dismissed · '+closed,'Santa’s approval (fictional) · '+(100-Math.floor(score*.8))+'%','Christmas spirit (fictional) · '+Math.round(won*100/8)+'%'].map(s=><div className="row" key={s}>{s}</div>)}</>}
  {panel==='Patience'&&<><h2>Patience low</h2><p>{jokes[3]}</p><button className="gold" onClick={()=>close()}>Continue anyway</button></>}
  </>:<><div className="eyebrow">North Pole paperwork</div>{dialogs.map(i=><article key={i}><h3>{jokes[i]}</h3><button onClick={()=>{if(i===0)play('wrong');close();pop(i===0?[1,2]:dialogs.filter(x=>x!==i))}}>Close</button></article>)}<button className="gold" onClick={()=>{close(dialogs.length);pop([])}}>Close all</button></>}
  </dialog></main>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
+
 
 
